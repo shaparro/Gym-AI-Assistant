@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     title: "Gym AI",
   },
   icons: {
-    apple: "/icons/icon-192x192.png",
+    apple: "/icons/gym-192x192.png",
   },
 };
 

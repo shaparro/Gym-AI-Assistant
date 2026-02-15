@@ -9,6 +9,7 @@ export default function Navigation() {
     const { isAuthenticated, loading, logout } = useAuth();
     const router = useRouter();
     const [darkMode, setDarkMode] = useState(true);
+    const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
     useEffect(() => {
         // Pobierz zapisany motyw z localStorage (jeśli istnieje)
@@ -126,14 +127,15 @@ export default function Navigation() {
                         {/* Mobile menu button */}
                         <button
                             type="button"
+                            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
                             className="bg-gray-800 inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-white"
                             aria-controls="mobile-menu"
-                            aria-expanded="false"
+                            aria-expanded={isMobileMenuOpen}
                         >
                             <span className="sr-only">Open main menu</span>
                             {/* Icon when menu is closed */}
                             <svg
-                                className="block h-6 w-6"
+                                className={`${isMobileMenuOpen ? 'hidden' : 'block'} h-6 w-6`}
                                 xmlns="http://www.w3.org/2000/svg"
                                 fill="none"
                                 viewBox="0 0 24 24"
@@ -149,7 +151,7 @@ export default function Navigation() {
                             </svg>
                             {/* Icon when menu is open */}
                             <svg
-                                className="hidden h-6 w-6"
+                                className={`${isMobileMenuOpen ? 'block' : 'hidden'} h-6 w-6`}
                                 xmlns="http://www.w3.org/2000/svg"
                                 fill="none"
                                 viewBox="0 0 24 24"
@@ -169,7 +171,7 @@ export default function Navigation() {
             </div>
 
             {/* Mobile menu, show/hide based on menu state */}
-            <div className="md:hidden" id="mobile-menu">
+            <div className={`md:hidden ${isMobileMenuOpen ? 'block' : 'hidden'}`} id="mobile-menu">
                 {isAuthenticated && !loading && (
                     <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
                         <Link
